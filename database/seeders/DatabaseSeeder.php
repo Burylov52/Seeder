@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Category;
+use App\Models\Post;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -22,7 +23,22 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-
+        User::create([
+            'name' => 'Admin',
+            'email' => 'admin@prof.ru',
+            'password' => 1111
+        ]);
+        User::create([
+            'name' => 'User1',
+            'email' => 'user1@prof.ru',
+            'password' => 1111
+        ]);
+        User::create([
+            'name' => 'User2',
+            'email' => 'user2@prof.ru',
+            'password' => 1111
+        ]);
         Category::factory(20)->create();
+        Post::factory(100)->create();
     }
 }

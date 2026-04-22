@@ -8,13 +8,27 @@
     <script src="<?php echo e(asset('public/tailwindcss.js')); ?>"></script>
 </head>
 <body class="flex flex-col h-screen">
+    <?php if(session()->has('error')): ?>
+        <div class="bg-red-500 text-gray-50 py-2 text-center">
+            <?php echo e(session('error')); ?>
+
+        </div>
+    <?php endif; ?>
+    <?php if(session()->has('ok')): ?>
+        <div class="bg-green-500 text-gray-50 py-2 text-center">
+            <?php echo e(session('ok')); ?>
+
+        </div>
+    <?php endif; ?>
+
     <header class="bg-gray-900 text-gray-50 py-2">
         <div class="container mx-auto flex justify-between items-center">
             <a href="<?php echo e(route('home')); ?>" class="flex font-bold">
                 <span class="text-orange-400">Comus</span>
                 <span class="text-yellow-400">Blog</span>
             </a>
-            <nav>
+            <nav class="flex gap-x-4">
+                <a href="<?php echo e(route('admin.dashboard.categories')); ?>">Dashboard</a>
                 <a href="<?php echo e(route('register')); ?>">Register</a>
                 <a href="<?php echo e(route('login')); ?>">Login</a>
             </nav>
