@@ -28,7 +28,21 @@
             </form>
             <form class="mx-auto grid grid-cols-2 w-full lg:w-1/2 md:w-2/3" action="<?php echo e(route('admin.store.categories')); ?>" method="post">
                 <?php echo csrf_field(); ?>
-                <input type="text" name="name" class="border p-2 rounded" placeholder="Insert new category">
+                <div class="grid relative">
+                    <input type="text" name="name" class="border p-2 rounded" placeholder="Insert new category">
+                    <?php $__errorArgs = ['name'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                        <span class="text-sm text-red-400 absolute -bottom-6"><?php echo e($message); ?></span>
+                    <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                    
+                </div>
+                
                 <button class="bg-gray-900 text-gray-50 rounded hover:text-orange-400">Add Category</button>
             </form>
         </div>

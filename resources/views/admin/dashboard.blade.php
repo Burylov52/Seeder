@@ -19,7 +19,14 @@
             </form>
             <form class="mx-auto grid grid-cols-2 w-full lg:w-1/2 md:w-2/3" action="{{ route('admin.store.categories') }}" method="post">
                 @csrf
-                <input type="text" name="name" class="border p-2 rounded" placeholder="Insert new category">
+                <div class="grid relative">
+                    <input type="text" name="name" class="border p-2 rounded" placeholder="Insert new category">
+                    @error('name')
+                        <span class="text-sm text-red-400 absolute -bottom-6">{{ $message }}</span>
+                    @enderror
+                    
+                </div>
+                
                 <button class="bg-gray-900 text-gray-50 rounded hover:text-orange-400">Add Category</button>
             </form>
         </div>

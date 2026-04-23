@@ -26,6 +26,7 @@ class PostFactory extends Factory
             'content' => fake()->text(1000),
             'user_id' => rand(2,3),
             'category_id' => rand(1,20),
+            'image' => asset('404-3.jpg')
         ];
     }
 }
