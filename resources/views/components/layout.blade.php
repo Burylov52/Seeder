@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    <script src="{{ asset('public/tailwindcss.js') }}"></script>
+    <script src="{{ asset('tailwindcss.js') }}"></script>
 </head>
 <body class="flex flex-col h-screen">
     @if(session()->has('error'))
@@ -25,10 +25,20 @@
                 <span class="text-orange-400">Comus</span>
                 <span class="text-yellow-400">Blog</span>
             </a>
-            <nav class="flex gap-x-4">
-                <a href="{{ route('admin.dashboard.categories') }}">Dashboard</a>
-                <a href="{{ route('register') }}">Register</a>
-                <a href="{{ route('login') }}">Login</a>
+            <nav class="flex gap-x-4 items-center">
+                @auth
+                    @if(auth()->user()->is_admin)
+                        <a href="{{ route('admin.dashboard.categories') }}" class="hover:text-orange-400">Dashboard</a>
+                    @endif
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="hover:text-orange-400">Logout ({{ auth()->user()->name }})</button>
+                    </form>
+                @endauth
+                @guest
+                    <a href="{{ route('register') }}" class="hover:text-orange-400">Register</a>
+                    <a href="{{ route('login') }}" class="hover:text-orange-400">Login</a>
+                @endguest
             </nav>
         </div>
     </header>
